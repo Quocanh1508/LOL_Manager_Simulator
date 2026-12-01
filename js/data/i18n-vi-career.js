@@ -234,6 +234,7 @@ I18N.add("vi",{
   "VITÓRIA":"CHIẾN THẮNG",
   "DERROTA":"THẤT BẠI",
   "Abates":"Hạ gục",
+  "{0} x {1} abates":"{0} - {1} hạ gục",
   "Ouro":"Vàng",
   "Torres":"Trụ",
   "Inibidores":"Nhà lính",
