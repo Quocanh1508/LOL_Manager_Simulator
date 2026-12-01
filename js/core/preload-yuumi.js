@@ -1,0 +1,1 @@
+(function(){"use strict";try{if(localStorage.getItem("braslol2_intro_aceito_v1")==="1")return;const e=document.createElement("link");e.rel="preload",e.href="assets/models/yuumi.glb",e.as="fetch",e.crossOrigin="anonymous",e.setAttribute("fetchpriority","high"),document.head.appendChild(e)}catch{}})();
