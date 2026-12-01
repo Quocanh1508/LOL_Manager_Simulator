@@ -129,7 +129,7 @@ I18N.add("vi", {
   "Últimas scrims": "Scrim gần đây",
   "Jogo {0}: vitória (clique para ver a partida)": "Ván {0}: thắng (bấm để xem trận)",
   "Jogo {0}: derrota (clique para ver a partida)": "Ván {0}: thua (bấm để xem trận)",
-  "{0} · {1} pts por área": "{0} · {1} điểm mỗi mảng",
+  "{0!} · {1} pts por área": "{0} · {1} điểm mỗi mảng",
   "Nenhuma scrim ainda. Clique em Treino no painel para marcar um treino.": "Chưa có trận Scrim nào. Bấm vào Tập luyện trên bảng điều khiển để đặt lịch tập.",
   "Fundamentos": "Nền tảng",
   "{0?}, nível {1#}": "{0}, cấp {1}",
