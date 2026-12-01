@@ -3,6 +3,8 @@ I18N.add("vi",{
   "Jogar": "Chơi",
   "Carregando…": "Đang tải…",
   "Đang tải…": "Đang tải…",
+  "Este projeto foi desenvolvido e aprimorado com base no jogo original BRASLOL 2. Se quiser apoiar o jogo original, acesse: ": "Trò chơi này được làm và cải tiến dựa trên tựa game gốc BRASLOL 2. Nếu bạn muốn ủng hộ game gốc, hãy truy cập: ",
+  " (ou apoie o criador em ": " (hoặc ủng hộ tác giả gốc tại ",
   "← Voltar": "← Quay lại",
   "Modos de jogo": "Chế độ chơi",
   "Carreira": "Sự nghiệp",
