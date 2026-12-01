@@ -2,6 +2,7 @@ I18N.add("vi",{
   "Faça acontecer.": "Hãy làm nên chuyện.",
   "Jogar": "Chơi",
   "Carregando…": "Đang tải…",
+  "Đang tải…": "Đang tải…",
   "← Voltar": "← Quay lại",
   "Modos de jogo": "Chế độ chơi",
   "Carreira": "Sự nghiệp",
