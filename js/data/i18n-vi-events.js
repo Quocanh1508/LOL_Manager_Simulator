@@ -1,4 +1,12 @@
 I18N.add("vi", {
+  "Clima +{0}": "Tinh thần +{0}",
+  "Clima -{0}": "Tinh thần -{0}",
+  "Sinergia +{0}": "Gắn kết +{0}",
+  "Sinergia -{0}": "Gắn kết -{0}",
+  "Confiança +{0}": "Tự tin +{0}",
+  "Confiança -{0}": "Tự tin -{0}",
+  "Foco +{0}": "Tập trung +{0}",
+  "Foco -{0}": "Tập trung -{0}",
   "Pedido para sair": "Xin rời đội",
   "{0} está insatisfeito com os resultados recentes e quer ir para um projeto melhor. O que você faz?": "{0} không hài lòng với thành tích gần đây và muốn chuyển sang một đội khác tốt hơn. Bạn sẽ làm gì?",
   "Recusar deixa o clima do elenco muito pior. Colocar à venda piora um pouco. Demitir não mexe no clima.": "Từ chối sẽ khiến tinh thần đội hình tệ đi nhiều. Rao bán làm giảm nhẹ tinh thần. Sa thải không ảnh hưởng đến tinh thần.",
