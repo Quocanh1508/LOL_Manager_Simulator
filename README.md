@@ -1,86 +1,98 @@
-# BRASLOL 2 — bản tải về (full source + assets)
+# LOL Manager Simulator
 
- web app tĩnh, host Cloudflare Pages.
-Tải ngày 2026-12-01. Đầy đủ 100% file có trên server.
+Trò chơi mô phỏng quản lý & huấn luyện đội tuyển Liên Minh Huyền Thoại (Esports Coach Simulator) chạy hoàn toàn trên trình duyệt (static web app, không cần backend).
 
-## Tổng quan
+Người chơi sẽ đóng vai HLV trưởng dẫn dắt một đội tuyển qua các giải quốc nội (**LCK, LPL, LEC, LCS, CBLOL, LCP**) và quốc tế (**MSI, Worlds**): quản lý đội hình, chuyển nhượng, scrims, cấm/chọn (Draft), mô phỏng trận đấu 3D, tài chính, thương hiệu và nhà tài trợ.
 
-| Hạng mục | Số lượng | Dung lượng |
-|---|---|---|
-| HTML | 1 (index.html, 20 KB) | 0.02 MB |
-| JS | 146 file | 4.7 MB |
-| CSS | 32 file | 0.3 MB |
-| Asset | 763 file | 77 MB |
-| **Tổng** | **942 file** | **~82 MB** |
+---
 
-Không có bundler. 146 thẻ `<script>` load trực tiếp trong `index.html`, mỗi module 1 file.
-Không obfuscate, không sourcemap, không anti-debug — pretty-print trong DevTools là đọc được.
+## Tính năng nổi bật
 
-## Cấu trúc
+- **Giao diện Tiếng Việt mặc định** (hỗ trợ chuyển đổi Tiếng Việt / English / 中文 / Português), giữ nguyên tên tướng, tên tuyển thủ và các thuật ngữ game quen thuộc; tối ưu font chữ hỗ trợ đầy đủ dấu tiếng Việt.
+- **Hệ thống Cấm/Chọn có chiều sâu (Khắc chế & Combo đội hình)**:
+  - Dữ liệu đặc tính cho toàn bộ **173 tướng** (`js/draft/champ-traits.js`).
+  - Phân tích trực quan 8 nhóm **Khắc chế** và 8 nhóm **Combo đội hình** ngay trong màn Draft, tích hợp trực tiếp vào engine mô phỏng trận đấu (`js/match/motor2.js`).
+- **Mở rộng thương hiệu & Nhà tài trợ theo Split**:
+  - 4 hạng mục phát triển (**Người hâm mộ, Mạng xã hội, Cửa hàng chính thức, Phòng VIP**) với cấp độ 1–5 và đặc quyền chiến lược riêng (tăng tinh thần thi đấu, giảm lãi vay, tăng tỷ lệ chiêu mộ, tăng giá bán tuyển thủ, giảm phí lót tay SoloQ, hiệu ứng vô địch).
+  - Hệ thống **9 Nhà tài trợ** chia 3 Hạng mở khóa theo giá trị thương hiệu, trả thu nhập hàng tuần và thưởng mục tiêu cuối Split.
+- **Chế độ Sự nghiệp đầy đủ**:
+  - Thị trường chuyển nhượng, tuyển trạch Solo Queue, luyện tập / Scrims, tiến hóa & lão hóa tuyển thủ theo mùa, sự kiện nội bộ, bảng xếp hạng Meta và hệ thống Save/Export.
+- **Công cụ tự động đồng bộ Roster & OVR (`scripts/sync-rosters.mjs`)**:
+  - Kéo đội hình hiện tại và thống kê trận đấu từ **Leaguepedia Cargo API** để cập nhật chuyển nhượng và tính toán **Hybrid OVR/POT** theo từng vị trí & khu vực.
+  - Tích hợp **GitHub Actions** (`.github/workflows/sync-rosters.yml`) tự chạy định kỳ hàng tuần hoặc chạy tay theo khu vực.
 
-```
-index.html                 # toàn bộ script/css được nạp ở đây (thứ tự load = thứ tự phụ thuộc)
-manifest.webmanifest
-js/
-  core/       # app, audio, save, i18n, utils, gfx
-  data/       # TOÀN BỘ SỐ LIỆU CÂN BẰNG: champions, items, runes, builds, teams, leagues, seasons
-  draft/      # logic cấm/chọn tướng
-  match/      # motor2.js = toán mô phỏng trận; match.js = render 3D
-  career/     # sự nghiệp: hợp đồng, chuyển nhượng, scrim, MSI, Worlds, danh tiếng, nghỉ hưu
-  saves/      # localStorage + export/import file
-css/          # 32 file, tách theo màn hình
-assets/
-  models/     # 35 file .glb — 43.9 MB (tướng, Baron, rồng, Herald, lính, trụ, nhà chính)
-  img/
-    players/  # 515 ảnh player (.webp)
-    teams/    # 96 logo team
-    ui/       # 43 file
-    backgrounds/ objectives/ flags/ social/
-  video/      # 4 file, 2.0 MB
-  sounds/     # 21 file .mp3/.ogg (SFX)
-  music/      # musica-fundo.ogg — 9.3 MB
-  fonts/      # 3 file
-```
+---
 
-## Lưu ý quan trọng khi đọc code
+## Chạy thử ở máy local
 
-- `js/match/motor2.js` (60 KB) — toàn bộ toán trận nằm trong object `M2_G`:
-  `firstGank:240, gankCd:130, csGold:9, jgGold:15, xpCs:72, goldSec:2.04,
-  startGold:500, dps:.105, dt:.5, maxSteps:24`, `M2_END=2400` (trận 40 phút game).
-  Đây là chỗ duy nhất đáng tách ra thành hàm thuần + test.
-- `js/data/*` là 90% "luật chơi". Muốn chỉnh cân bằng thì sửa ở đây, đừng sửa logic.
-- `js/core/audio.js` — SFX load kiểu `assets/sounds/<file>`, nhạc nền `assets/music/musica-fundo.ogg`,
-  voice tướng `assets/sounds/champ-<TênTướng>/<pick|ban>.ogg`.
-- `js/data/images.js` — ảnh tướng/item/rune KHÔNG nằm trong repo, nó build URL trỏ
-  `ddragon.leagueoflegends.com` theo `IMG.ddragonVersion`; cờ thì `flagcdn.com`.
-
-## Những file không tồn tại trên server (đường dẫn chết trong code gốc)
-
-Các path này có trong code nhưng server trả về trang chủ, tức là file chưa từng được deploy.
-Bản tải này không có chúng, và bản gốc cũng không có:
-
-- `assets/img/backgrounds/config.jpg`
-- `assets/img/home-bg.jpg`
-- `assets/img/ui/challengerEmblem.png`
-- `assets/img/ui/rps.png`
-- `assets/img/cartas/*.webp` — cả thư mục không có (dùng cho mặt thẻ trong trận)
-- `assets/sounds/champ-<TênTướng>/<pick|ban>.ogg` — cả cây voice tướng không có
-
-Muốn có ảnh tướng/item/rune thì phải tự build URL theo ddragon. Carta/voice thì phải tự làm.
-
-## Chạy thử
-
-Cần HTTP server (không mở bằng `file://` được vì có fetch + module):
+Dự án là static web app thuần HTML/CSS/JS (không cần build/bundler), chỉ cần chạy một HTTP server tĩnh:
 
 ```bash
-python3 -m http.server 8080
-# mở http://localhost:8080
+# Dùng Python
+python -m http.server 8080
+
+# Hoặc dùng Node.js
+npx serve .
 ```
 
-## Gợi ý bước tiếp theo
+Sau đó mở trình duyệt tại `http://localhost:8080`.
 
-1. Đọc `js/data/*` trước để nắm toàn bộ bảng số.
-2. Tách `motor2.js` → pure function + test, rồi mới chỉnh nhịp trận / snowball / tỉ lệ gank.
-3. Đừng patch code cũ — rebuild: Vite + TypeScript, data ra JSON, sim là pure function.
-4. Bản gốc nhúng three.js 5 lần (mỗi scene 1 bản) — gộp lại tiết kiệm ~2 MB ngay.
-5. i18n bản gốc có PT/EN/ZH, cấu trúc `i18n-*` theo module, copy pattern đó dùng lại được.
+---
+
+## Đồng bộ Roster tự động (CLI)
+
+Yêu cầu Node.js >= 18:
+
+```bash
+# Xem trước chuyển nhượng & biến động OVR (không sửa file game)
+node scripts/sync-rosters.mjs --dry-run
+
+# Đồng bộ riêng một số khu vực
+node scripts/sync-rosters.mjs --dry-run --region=KR,VN
+
+# Bỏ qua cache cục bộ để tải dữ liệu mới nhất từ Leaguepedia
+node scripts/sync-rosters.mjs --dry-run --fresh
+
+# Áp dụng thay đổi vào js/data/teams.js, freeagents.js, potencial.js
+node scripts/sync-rosters.mjs --apply
+```
+
+Cấu hình tên đội Leaguepedia, mốc OVR từng khu vực và `overrides` cho từng tuyển thủ nằm tại `scripts/roster-config.json`.
+
+---
+
+## Deploy lên Vercel + Tự động cập nhật qua GitHub Actions
+
+1. Import repository này vào [Vercel](https://vercel.com/new) với cấu hình mặc định (Framework Preset: **Other**, Root Directory: `./`) rồi bấm **Deploy**.
+2. Trong GitHub repo, vào **Settings → Actions → General → Workflow permissions** chọn **Read and write permissions**.
+3. Workflow `.github/workflows/sync-rosters.yml` sẽ tự động đồng bộ roster vào **10:00 sáng thứ Hai hàng tuần** (hoặc chạy thủ công trong tab **Actions → Auto Sync LoL Rosters → Run workflow**). Khi có thay đổi và commit lên nhánh `main`, Vercel sẽ tự động re-deploy.
+
+---
+
+## Cấu trúc thư mục
+
+```text
+index.html                     # Điểm vào chính, nạp CSS và toàn bộ module JS
+manifest.webmanifest           # Cấu hình PWA
+.github/workflows/
+  sync-rosters.yml             # GitHub Actions tự động đồng bộ roster hàng tuần
+scripts/
+  sync-rosters.mjs             # CLI đồng bộ đội hình & tính OVR từ Leaguepedia
+  roster-config.json           # Mapping tên đội, mốc OVR khu vực & overrides
+js/
+  core/                        # App router, i18n, audio, utils
+  data/                        # Dữ liệu tướng, trang bị, ngọc, đội tuyển, i18n (vi/en/zh)
+  draft/                       # Draft UI, bot AI, khắc chế & combo tướng (champ-traits.js)
+  match/                       # Engine mô phỏng trận đấu (motor2.js) & hiển thị 3D
+  career/                      # Sự nghiệp, mùa giải, chuyển nhượng, SoloQ, Scrims, sự kiện
+  finance/                     # Mở rộng thương hiệu, đặc quyền, nhà tài trợ & khoản vay
+  saves/                       # Lưu trữ localStorage & export/import save
+css/                           # Stylesheet tách theo từng màn hình
+assets/                        # Ảnh tuyển thủ, logo đội, icon UI, âm thanh & mô hình 3D
+```
+
+---
+
+## Miễn trừ trách nhiệm
+
+**LOL Manager Simulator** là dự án mô phỏng phi lợi nhuận do fan phát triển cho mục đích giải trí và học tập. Dự án không liên kết, không được tài trợ hay xác nhận bởi Riot Games hoặc League of Legends. Mọi thương hiệu, hình ảnh và tài sản trí tuệ liên quan đều thuộc quyền sở hữu của chủ sở hữu tương ứng.
