@@ -17,9 +17,10 @@ Người chơi sẽ đóng vai HLV trưởng dẫn dắt một đội tuyển qu
   - Hệ thống **9 Nhà tài trợ** chia 3 Hạng mở khóa theo giá trị thương hiệu, trả thu nhập hàng tuần và thưởng mục tiêu cuối Split.
 - **Chế độ Sự nghiệp đầy đủ**:
   - Thị trường chuyển nhượng, tuyển trạch Solo Queue, luyện tập / Scrims, tiến hóa & lão hóa tuyển thủ theo mùa, sự kiện nội bộ, bảng xếp hạng Meta và hệ thống Save/Export.
-- **Công cụ tự động đồng bộ Roster & OVR (`scripts/sync-rosters.mjs`)**:
-  - Kéo đội hình hiện tại và thống kê trận đấu từ **Leaguepedia Cargo API** để cập nhật chuyển nhượng và tính toán **Hybrid OVR/POT** theo từng vị trí & khu vực.
-  - Tích hợp **GitHub Actions** (`.github/workflows/sync-rosters.yml`) tự chạy định kỳ hàng tuần hoặc chạy tay theo khu vực.
+- **Công cụ tự động đồng bộ Roster, OVR & Patch Notes (`scripts/sync-rosters.mjs` + `scripts/update-patchnotes.mjs`)**:
+  - Kéo đội hình hiện tại và thống kê trận đấu từ **Leaguepedia Cargo API** để cập nhật chuyển nhượng, tính toán **Hybrid OVR/POT** và hồ sơ phong cách (`js/data/estilo.js`).
+  - Tự động ghi nhận thay đổi vào **Patch Notes** và hiển thị thẻ thông báo cập nhật ngay tại **Main Menu** khi có dữ liệu mới.
+  - Tích hợp **GitHub Actions** (`.github/workflows/sync-rosters.yml`) tự chạy định kỳ **mỗi ngày** hoặc chạy tay theo khu vực.
 
 ---
 
@@ -53,8 +54,12 @@ node scripts/sync-rosters.mjs --dry-run --region=KR,VN
 # Bỏ qua cache cục bộ để tải dữ liệu mới nhất từ Leaguepedia
 node scripts/sync-rosters.mjs --dry-run --fresh
 
-# Áp dụng thay đổi vào js/data/teams.js, freeagents.js, potencial.js, estilo.js
-node scripts/sync-rosters.mjs --apply
+# Áp dụng thay đổi vào js/data/teams.js, freeagents.js, potencial.js, estilo.js và xuất báo cáo
+node scripts/sync-rosters.mjs --apply --report=scripts/.sync-report.json
+
+# Tự động cập nhật Patch Notes & thông báo Main Menu từ báo cáo sync (hoặc từ lịch sử Git commit)
+node scripts/update-patchnotes.mjs --from-sync=scripts/.sync-report.json
+node scripts/update-patchnotes.mjs --ver=2.1 --dry-run
 
 # Chỉ tính lại phong cách thi đấu (js/data/estilo.js) từ cache, không đụng roster
 node scripts/sync-rosters.mjs --style-only
@@ -70,7 +75,7 @@ Cấu hình tên đội Leaguepedia, mốc OVR từng khu vực và `overrides` 
 
 1. Import repository này vào [Vercel](https://vercel.com/new) với cấu hình mặc định (Framework Preset: **Other**, Root Directory: `./`) rồi bấm **Deploy**.
 2. Trong GitHub repo, vào **Settings → Actions → General → Workflow permissions** chọn **Read and write permissions**.
-3. Workflow `.github/workflows/sync-rosters.yml` sẽ tự động đồng bộ roster vào **10:00 sáng thứ Hai hàng tuần** (hoặc chạy thủ công trong tab **Actions → Auto Sync LoL Rosters → Run workflow**). Khi có thay đổi và commit lên nhánh `main`, Vercel sẽ tự động re-deploy.
+3. Workflow `.github/workflows/sync-rosters.yml` sẽ tự động đồng bộ roster vào **10:00 sáng mỗi ngày** (hoặc chạy thủ công trong tab **Actions → Auto Sync LoL Rosters → Run workflow**). Khi có thay đổi dữ liệu, workflow tự cập nhật Patch Notes + thông báo Main Menu và commit lên nhánh `main` để Vercel tự động re-deploy.
 
 ---
 

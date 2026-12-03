@@ -2,8 +2,8 @@ name: Auto Sync LoL Rosters
 
 on:
   schedule:
-    # Chạy định kỳ lúc 03:00 UTC (10:00 giờ VN) mỗi thứ Hai hàng tuần
-    - cron: "0 3 * * 1"
+    # Chạy tự động mỗi ngày lúc 03:00 UTC (10:00 sáng giờ VN)
+    - cron: "0 3 * * *"
   workflow_dispatch:
     inputs:
       region:
@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -29,19 +31,30 @@ jobs:
       - name: Sync rosters & OVR from Leaguepedia
         run: |
           if [ -n "${{ github.event.inputs.region }}" ]; then
-            node scripts/sync-rosters.mjs --apply --fresh --region="${{ github.event.inputs.region }}"
+            node scripts/sync-rosters.mjs --apply --fresh --region="${{ github.event.inputs.region }}" --report=scripts/.sync-report.json
           else
-            node scripts/sync-rosters.mjs --apply --fresh
+            node scripts/sync-rosters.mjs --apply --fresh --report=scripts/.sync-report.json
           fi
+
+      - name: Auto-update Patch Notes & Main Menu feed if data changed
+        run: |
+          node scripts/update-patchnotes.mjs --from-sync=scripts/.sync-report.json
+
+      - name: Verify integrity tests before commit
+        run: |
+          node scripts/test-index-order.mjs
+          node scripts/test-profundidade.mjs
+          node scripts/test-motor2-perfil.mjs
+          node scripts/test-patchnotes.mjs
 
       - name: Commit & push if rosters changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add js/data/teams.js js/data/freeagents.js js/data/potencial.js js/data/estilo.js
+          git add js/data/teams.js js/data/freeagents.js js/data/potencial.js js/data/estilo.js js/data/patchnotesdados.js
           if git diff --cached --quiet; then
-            echo "No roster changes detected."
+            echo "No roster changes detected today."
           else
-            git commit -m "chore(rosters): auto-sync rosters & OVR from Leaguepedia"
+            git commit -m "chore(rosters): daily auto-sync rosters, OVR & patch notes"
             git push
           fi
