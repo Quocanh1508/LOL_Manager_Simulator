@@ -8,6 +8,7 @@
  *   node scripts/sync-rosters.mjs --dry-run --region=KR,VN
  *   node scripts/sync-rosters.mjs --apply
  *   node scripts/sync-rosters.mjs --apply --region=KR --since=2025-01-01
+ *   node scripts/sync-rosters.mjs --style-only   (chỉ ghi js/data/estilo.js, dùng cache dù đã cũ)
  */
 
 import fs from "node:fs";
@@ -40,9 +41,11 @@ function parseArgs(argv) {
     since: null,
     report: null,
     quiet: false,
+    styleOnly: false,
   };
   for (const a of argv) {
     if (a === "--apply") args.apply = true;
+    else if (a === "--style-only") args.styleOnly = true;
     else if (a === "--dry-run") args.apply = false;
     else if (a === "--fresh") args.fresh = true;
     else if (a === "--quiet") args.quiet = true;
@@ -177,6 +180,93 @@ function perfScore(lane, st) {
   }
 }
 
+// --- Play style offsets (js/data/estilo.js) ---
+// Thứ tự phải khớp PS_KEYS trong js/data/stats.js.
+const STYLE_KEYS = ["lanePhase", "teamfight", "mapa", "farming", "conhecimento", "mecanica", "decisao", "visao", "consistencia"];
+const STYLE_MIX = {
+  lanePhase: { k: 0.6, cs: 0.4 },
+  teamfight: { dmg: 0.6, a: 0.4 },
+  mapa: { a: 0.6, wr: 0.4 },
+  farming: { cs: 0.8, gold: 0.2 },
+  conhecimento: { wr: 1 },
+  mecanica: { dmg: 0.5, k: 0.5 },
+  decisao: { d: 0.6, wr: 0.4 },
+  visao: { a: 0.5, d: 0.5 },
+  consistencia: { d: 1 },
+};
+const STYLE_SCALE = 4;
+const STYLE_MAX = 6;
+const STYLE_MIN_GAMES = 5;
+
+// Độ lệch quanh OVR theo z-score trong cùng lane (K/D/A, CS, vàng, sát thương, tỉ lệ thắng).
+// Trả về { name: [9 số nguyên, trung bình 0] }.
+function computeStyles(wikiPlayersByTeam, statsByLink) {
+  const nameOf = new Map();
+  for (const list of wikiPlayersByTeam.values()) for (const p of list) nameOf.set(p.link, p.name);
+  const best = new Map(); // name -> {lane, st}
+  for (const [key, st] of statsByLink.entries()) {
+    const i = key.lastIndexOf("|");
+    const name = nameOf.get(key.slice(0, i));
+    if (!name || st.games < STYLE_MIN_GAMES) continue;
+    const prev = best.get(name);
+    if (!prev || st.games > prev.st.games) best.set(name, { lane: key.slice(i + 1), st });
+  }
+  const feats = (st) => ({
+    k: st.avgK,
+    d: -st.avgD,
+    a: st.avgA,
+    cs: st.avgCS,
+    gold: st.avgGold,
+    dmg: st.avgDmg,
+    wr: st.wins / Math.max(1, st.games),
+  });
+  const byLane = new Map();
+  for (const [name, v] of best.entries()) {
+    const arr = byLane.get(v.lane) || [];
+    arr.push({ name, f: feats(v.st), g: v.st.games });
+    byLane.set(v.lane, arr);
+  }
+  const out = {};
+  for (const arr of byLane.values()) {
+    if (arr.length < 4) continue;
+    const norm = {};
+    for (const f of Object.keys(arr[0].f)) {
+      const xs = arr.map((x) => x.f[f]);
+      const mean = xs.reduce((s, x) => s + x, 0) / xs.length;
+      const std = Math.sqrt(xs.reduce((s, x) => s + (x - mean) ** 2, 0) / xs.length) || 1;
+      norm[f] = { mean, std };
+    }
+    for (const x of arr) {
+      const shrink = x.g / (x.g + 20);
+      const raw = STYLE_KEYS.map((k) => {
+        let z = 0;
+        for (const [f, w] of Object.entries(STYLE_MIX[k])) z += w * ((x.f[f] - norm[f].mean) / norm[f].std);
+        return z * STYLE_SCALE * shrink;
+      });
+      const m = raw.reduce((s, v) => s + v, 0) / raw.length;
+      out[x.name] = raw.map((v) => Math.round(clamp(v - m, -STYLE_MAX, STYLE_MAX)));
+    }
+  }
+  return out;
+}
+
+function writeStyles(styles) {
+  // Gộp với file cũ để chạy theo từng khu vực (--region) không xoá dữ liệu khu vực khác.
+  const file = path.join(ROOT, "js/data/estilo.js");
+  let old = {};
+  if (fs.existsSync(file)) {
+    try {
+      old = vm.runInNewContext(fs.readFileSync(file, "utf8") + ";PLAYER_STYLE");
+    } catch {}
+  }
+  const all = { ...old, ...styles };
+  const sorted = Object.fromEntries(Object.keys(all).sort().map((k) => [k, all[k]]));
+  const js = `const PLAYER_STYLE=Object.freeze(${JSON.stringify(sorted)});`;
+  new vm.Script(js, { filename: "js/data/estilo.js" });
+  fs.writeFileSync(path.join(ROOT, "js/data/estilo.js"), js, "utf8");
+  console.log(`[OK] Đã ghi phong cách thi đấu của ${Object.keys(sorted).length} tuyển thủ vào js/data/estilo.js`);
+}
+
 function resolveNat(country, region, config, fallbackNat) {
   if (country && config.countryMap[country]) {
     const code = config.countryMap[country];
@@ -261,7 +351,7 @@ async function main() {
   if (!args.fresh && fs.existsSync(cachePath)) {
     try {
       const cached = JSON.parse(fs.readFileSync(cachePath, "utf8"));
-      if (cached.key === cacheKey && Date.now() - cached.ts < 6 * 3600 * 1000) {
+      if (cached.key === cacheKey && (args.styleOnly || Date.now() - cached.ts < 6 * 3600 * 1000)) {
         wikiPlayersByTeam = new Map(cached.wikiPlayersByTeam);
         statsByLink = new Map(cached.statsByLink);
         usedCache = true;
@@ -357,6 +447,12 @@ async function main() {
         "utf8"
       );
     } catch {}
+  }
+
+  const styles = computeStyles(wikiPlayersByTeam, statsByLink);
+  if (args.styleOnly) {
+    writeStyles(styles);
+    return;
   }
 
   // 3. Match 5 starters per team & compute role-normalized scores
@@ -683,6 +779,7 @@ async function main() {
   fs.writeFileSync(path.join(ROOT, "js/data/teams.js"), teamsJs, "utf8");
   fs.writeFileSync(path.join(ROOT, "js/data/freeagents.js"), faJs, "utf8");
   fs.writeFileSync(path.join(ROOT, "js/data/potencial.js"), potJs, "utf8");
+  writeStyles(styles);
 
   console.log(`\n[OK] Đã ghi cập nhật vào js/data/teams.js, js/data/freeagents.js và js/data/potencial.js!`);
 }

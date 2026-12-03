@@ -11,7 +11,7 @@ const MT={lane:"Top",bg:0,tok:0,ptok:0,sel:0,sk:Object.create(null)},MT_TIERS=Ob
     <section class="mz-col mz-cr mz-tF" aria-label="Tier F"><div class="mz-ch"><h2>Tier <b>F</b></h2></div><div class="mz-list" id="mz-lr" role="group" aria-label="${"Tier F de "+e}">${mtRows(t,!0,"sr",e)}</div></section>`}function mtNavHtml(){const t=CAR.me;return html`<nav class="c-nav" aria-label="Principal">
     <div class="c-navext" aria-hidden="true"></div><div class="c-navbg" aria-hidden="true"></div>
     <button type="button" class="r-back" data-act="back" aria-label="Voltar ao painel">${ICO.prev}<span>Painel</span></button>
-    <div class="r-navt">${_img(_logo(t),"r-nlogo")}<b>${t.name}</b><small>Meta</small></div>
+    <div class="r-navt">${_img(_logo(t),"r-nlogo")}<b>${t.name}</b><small>Meta</small><small title="${typeof dpTrendDesc=="function"?dpTrendDesc():""}">${typeof dpTrendName=="function"?dpTrendName():""}</small></div>
     ${navCornerHtml()}
   </nav>`}APP.register("meta",()=>(setTimeout(metaFit,0),html`<div class="c-root mz-root"><div class="c-bg" aria-hidden="true"></div><div class="c-shade" aria-hidden="true"></div>
     <div class="c-stage" id="mt-stage">

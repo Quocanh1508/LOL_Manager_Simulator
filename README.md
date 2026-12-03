@@ -53,9 +53,14 @@ node scripts/sync-rosters.mjs --dry-run --region=KR,VN
 # Bỏ qua cache cục bộ để tải dữ liệu mới nhất từ Leaguepedia
 node scripts/sync-rosters.mjs --dry-run --fresh
 
-# Áp dụng thay đổi vào js/data/teams.js, freeagents.js, potencial.js
+# Áp dụng thay đổi vào js/data/teams.js, freeagents.js, potencial.js, estilo.js
 node scripts/sync-rosters.mjs --apply
+
+# Chỉ tính lại phong cách thi đấu (js/data/estilo.js) từ cache, không đụng roster
+node scripts/sync-rosters.mjs --style-only
 ```
+
+`estilo.js` lưu độ lệch 9 chỉ số của từng tuyển thủ, tính từ K/D/A, CS, vàng, sát thương và tỉ lệ thắng so với các tuyển thủ cùng vị trí. Tuyển thủ không có dữ liệu (SoloQ, học viện) giữ độ lệch ngẫu nhiên nhỏ như cũ.
 
 Cấu hình tên đội Leaguepedia, mốc OVR từng khu vực và `overrides` cho từng tuyển thủ nằm tại `scripts/roster-config.json`.
 
