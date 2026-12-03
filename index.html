@@ -31,7 +31,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon_google.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LOL Manager Simulator","alternateName":["LOL Manager Simulator - Giả Lập HLV Liên Minh Huyền Thoại"],"url":"https://braslol2.pages.dev/"}</script>
 <link rel="apple-touch-icon" href="assets/img/favicon_google.png">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 <link rel="stylesheet" href="css/braslol.css">
 <link rel="stylesheet" href="css/career.css">
 <link rel="stylesheet" href="css/create.css">
@@ -99,7 +99,8 @@
 <button class="hidm-f" type="button" data-lang="zh" lang="zh-Hans" title="中文" aria-label="中文" aria-pressed="false"><img src="assets/img/flags/cn.svg" alt="" aria-hidden="true" draggable="false"></button>
 </div>
 <button class="hpn-link" id="hpnotes" type="button">Patch Notes</button>
-<div id="load">Đang tải…</div>
+<div id="load" data-n="148" role="progressbar" aria-label="Đang tải" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="load-t">Đang tải… 0%</span><span class="load-bar"><i id="load-f"></i></span></div>
+<script>(function(){var b=document.getElementById("load"),f=document.getElementById("load-f"),t=document.getElementById("load-t"),T=+b.dataset.n||100,n=0;document.addEventListener("load",function(e){var s=e.target;if(!s||s.tagName!=="SCRIPT"||!b.isConnected)return;var p=Math.min(95,Math.round(++n*100/T));f.style.width=p+"%";t.textContent="Đang tải… "+p+"%";b.setAttribute("aria-valuenow",p)},true)})();</script>
 </section>
 <section class="hview" id="hv-modes" hidden>
 <button class="hback" id="hback">← Voltar</button>
@@ -137,7 +138,8 @@
 </div>
 <script src="js/core/utils.js"></script>
 <script src="js/core/audio.js"></script>
-<script src="js/core/i18n.js"></script>
+<script src="js/core/i18n.js?v=2"></script>
+<script src="js/core/lazy.js"></script>
 <script src="js/data/i18n-vi.js"></script>
 <script src="js/data/i18n-vi-saves.js"></script>
 <script src="js/data/i18n-vi-career.js?v=2"></script>
@@ -173,30 +175,9 @@
 <script src="js/data/i18n-en-analise.js"></script>
 <script src="js/data/i18n-en-extra4.js"></script>
 <script src="js/data/i18n-en-extra5.js"></script>
-<script src="js/data/i18n-zh.js"></script>
-<script src="js/data/i18n-zh-tweets.js"></script>
-<script src="js/data/i18n-zh-eventos.js"></script>
-<script src="js/data/i18n-zh-motor2.js"></script>
-<script src="js/data/i18n-zh-partida.js"></script>
-<script src="js/data/i18n-zh-carreira.js"></script>
-<script src="js/data/i18n-zh-menus.js"></script>
-<script src="js/data/i18n-zh-mercado.js"></script>
-<script src="js/data/i18n-zh-elenco.js"></script>
-<script src="js/data/i18n-zh-soloq.js"></script>
-<script src="js/data/i18n-zh-maeventos.js"></script>
-<script src="js/data/i18n-zh-saves.js"></script>
-<script src="js/data/i18n-zh-gerenciar.js"></script>
-<script src="js/data/i18n-zh-career.js"></script>
-<script src="js/data/i18n-zh-extra4.js"></script>
-<script src="js/data/i18n-zh-draft.js"></script>
-<script src="js/data/i18n-zh-extra.js"></script>
-<script src="js/data/i18n-zh-social.js"></script>
-<script src="js/data/i18n-zh-patchnotes2.js"></script>
-<script src="js/data/i18n-zh-financas.js"></script>
 <script src="js/data/i18n-en-social.js"></script>
 <script src="js/data/i18n-en-news.js"></script>
 <script src="js/data/i18n-en-patchnotes.js"></script>
-<script src="js/data/i18n-zh-patchnotes.js"></script>
 <script src="js/data/images.js?v=2"></script>
 <script src="js/data/profileicons.js"></script>
 <script src="js/data/soloqnicks.js"></script>
@@ -287,9 +268,9 @@
 <script src="js/match/motor2.js?v=3"></script>
 <script src="js/match/replay.js?v=2"></script>
 <script src="js/match/inventory.js"></script>
-<script src="js/match/match.js?v=2"></script>
-<script src="js/game/main.js?v=2"></script>
-<script src="js/saves/saves.js?v=2"></script>
+<script src="js/match/match.js?v=3"></script>
+<script src="js/game/main.js?v=3"></script>
+<script src="js/saves/saves.js?v=3"></script>
 <script src="js/saves/saves-game.js"></script>
 <script src="js/data/i18n-profundidade.js"></script>
 <script src="js/career/profundidade.js"></script>
@@ -297,9 +278,8 @@
 <script src="js/saves/saves-ui.js"></script>
 <script src="js/data/patchnotesdados.js?v=2"></script>
 <script src="js/game/notas.js?v=2"></script>
+<script src="js/game/boot.js"></script>
 <script src="js/core/three-quiet.js" defer></script>
-<script src="js/core/three-quiet.js" defer></script>
-<script src="js/vendor/match3d.js" defer></script>
 <script src="js/core/three-quiet.js" defer></script>
 <script src="js/vendor/coin3d.js" defer></script>
 <script src="js/core/three-quiet.js" defer></script>
