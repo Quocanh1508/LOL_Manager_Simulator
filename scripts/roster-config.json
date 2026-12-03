@@ -20,7 +20,7 @@
   "leaguepediaTeamMap": {
     "PAIN": ["paiN Gaming"],
     "LOUD": ["LOUD"],
-    "LOS": ["LOS", "Los Grandes"],
+    "LOS": ["LØS", "LOS", "Los Grandes"],
     "FLUXO": ["Fluxo W7M", "Fluxo"],
     "KEYD": ["Vivo Keyd Stars"],
     "FURIA": ["FURIA", "FURIA Esports"],
@@ -34,7 +34,7 @@
     "KT": ["KT Rolster"],
     "DN": ["DN SOOPers", "DN Freecs", "Kwangdong Freecs"],
     "BNK": ["BNK FEARX", "FearX"],
-    "DRX": ["DRX"],
+    "DRX": ["Kiwoom DRX", "DRX"],
     "NS": ["Nongshim RedForce"],
     "BRN": ["HANJIN BRION", "OKSavingsBank BRION", "BRION"],
 
@@ -62,7 +62,7 @@
     "GX": ["GIANTX"],
     "SHF": ["Shifters", "Team BDS"],
 
-    "LYON": ["LYON", "Lyon Gaming", "Six Karma"],
+    "LYON": ["LYON (2024 American Team)", "LYON", "Lyon Gaming", "Six Karma"],
     "TL": ["Team Liquid"],
     "C9": ["Cloud9"],
     "SR": ["Shopify Rebellion"],
@@ -77,7 +77,7 @@
     "SBH": ["Fukuoka SoftBank HAWKS gaming", "SoftBank HAWKS gaming"],
     "DFM": ["DetonatioN FocusMe"],
     "DCG": ["Deep Cross Gaming"],
-    "MVK": ["MGN Vikings Esports", "Vikings Esports"],
+    "MVK": ["MVK Esports", "MGN Vikings Esports", "Vikings Esports"],
     "GZ": ["Ground Zero Gaming", "Ground Zero"]
   },
   "countryMap": {
