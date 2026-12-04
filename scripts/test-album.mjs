@@ -26,11 +26,16 @@ run("js/career/album.js");
 const C = vm.runInContext("CAR", ctx);
 const tier = (n) => vm.runInContext("cardTier", ctx)({ name: n });
 
-// Danh hiệu thật: giải học viện / hạng 2 (LCK AS, LCK CL, Proving Grounds) là Tier 2, không tính viền.
+// Danh hiệu thật: chỉ mùa giải chính của LCK/LPL/LEC/LCS/CBLOL/LCP (+ MSI, Worlds).
+// Học viện / hạng 2, giải trước mùa và vòng loại là Tier 2, không tính viền.
 const troKey = vm.runInContext("achTroKey", ctx);
 assert.deepEqual(
-  ["LCK AS 2023 July", "LCK CL Spring 2024", "LCS Proving Grounds Summer 2022", "LCK Spring 2024", "Worlds 2023", "MSI 2024", "LCP Split 1 2025"].map(troKey),
-  ["T2", "T2", "T2", "KR", "WORLDS", "MSI", "VN"]
+  ["LCK AS 2023 July", "LCK CL Spring 2024", "LCS Proving Grounds Summer 2022", "LEC Versus 2025", "LCS Lock In 2023", "LCP Mid Season Qualifying Series 2025", "LCP Season Kickoff Qualifying Series 2025"].map(troKey),
+  ["T2", "T2", "T2", "T2", "T2", "T2", "T2"]
+);
+assert.deepEqual(
+  ["LCK Spring 2024", "LPL Grand Finals 2025", "LEC Season Finals 2024", "LCS Championship 2023", "CBLOL Split 2 2024", "LCP Split 1 2025", "LCP Season Finals 2025", "Worlds 2023", "MSI 2024"].map(troKey),
+  ["KR", "CN", "EUW", "NA", "BR", "VN", "VN", "WORLDS", "MSI"]
 );
 ctx.HIST_JOG = { NAMGUNG: ["", "KeG Championship 2023 (2023 · Busan) | LCK AS 2023 July (2023 · Gen.G Scholars)"], FAKER: ["", "Worlds 2023 (2023 · T1)"] };
 C.hist = [];
