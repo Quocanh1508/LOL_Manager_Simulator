@@ -93,3 +93,20 @@ I18N.add("zh", {
   "Tempo técnico usado": "暂停已使用",
   "Uma vez por série: zera a pressão negativa no próximo mapa.": "每个系列赛一次：清除下一局的负面压力。"
 });
+
+// Album thẻ (js/career/album.js)
+I18N.add("vi", {
+  "Álbum": "Album",
+  "Álbum de cartas": "Album thẻ",
+  "Vença um título para guardar aqui as cartas dos titulares. O álbum vale para todas as carreiras.": "Vô địch một giải để lưu thẻ của đội hình chính vào đây. Album dùng chung cho mọi sự nghiệp."
+});
+I18N.add("en", {
+  "Álbum": "Album",
+  "Álbum de cartas": "Card album",
+  "Vença um título para guardar aqui as cartas dos titulares. O álbum vale para todas as carreiras.": "Win a title to keep your starters' cards here. The album is shared across all careers."
+});
+I18N.add("zh", {
+  "Álbum": "卡册",
+  "Álbum de cartas": "球员卡册",
+  "Vença um título para guardar aqui as cartas dos titulares. O álbum vale para todas as carreiras.": "赢得冠军即可在此保存首发球员的卡片。卡册在所有生涯中共享。"
+});
