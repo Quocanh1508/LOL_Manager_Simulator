@@ -62,12 +62,12 @@ assert.ok(notes.some((x) => x.includes("Decisivo")), JSON.stringify(notes));
 assert.ok(ctx.CAR.dp.f.A > 0, "thắng -> phong độ tăng");
 
 // Lưu / tải
-const ser = JSON.parse(JSON.stringify(regs.profund.serializar()));
-const san = regs.profund.sanitizar(ser);
+const ser = JSON.parse(JSON.stringify(regs.profund.serialize()));
+const san = regs.profund.sanitize(ser);
 assert.deepEqual(san.dp.t.A, ["clutch"]);
-assert.equal(regs.profund.sanitizar({ dp: { f: { A: 999 }, t: { A: ["hack", "tilt", "tilt"] } } }).dp.f.A, 100);
-assert.deepEqual(regs.profund.sanitizar({ dp: { t: { A: ["hack", "tilt", "tilt"] } } }).dp.t.A, ["tilt"]);
-assert.equal(regs.profund.sanitizar({}).dp, null);
+assert.equal(regs.profund.sanitize({ dp: { f: { A: 999 }, t: { A: ["hack", "tilt", "tilt"] } } }).dp.f.A, 100);
+assert.deepEqual(regs.profund.sanitize({ dp: { t: { A: ["hack", "tilt", "tilt"] } } }).dp.t.A, ["tilt"]);
+assert.equal(regs.profund.sanitize({}).dp, null);
 
 // POT SoloQ: khoảng luôn chứa POT thật, hẹp dần theo số trận
 for (let i = 0; i < 300; i++) {

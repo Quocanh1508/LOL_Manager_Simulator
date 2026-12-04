@@ -78,7 +78,7 @@ const alCard = (c) => {
 };
 function alPanel() {
   const c = alLoad().reverse();
-  return html`<section class="c-p al-panel" aria-labelledby="al-h"><div class="c-ph c-ph-i">${trofeuIc()}<div class="tf-ht"><h2 id="al-h">Álbum de cartas</h2><small>${c.length + " / " + AL_MAX}</small></div><button type="button" class="tf-x x-btn" data-act="album" aria-label="Fechar">×</button></div>${
+  return html`<section class="c-p al-panel" aria-labelledby="al-h"><div class="c-ph c-ph-i">${trophyIc()}<div class="tf-ht"><h2 id="al-h">Álbum de cartas</h2><small>${c.length + " / " + AL_MAX}</small></div><button type="button" class="tf-x x-btn" data-act="album" aria-label="Fechar">×</button></div>${
     c.length
       ? html`<ul class="al-grid" aria-label="Álbum de cartas">${_j(c.map(alCard))}</ul>`
       : html`<p class="tf-empty">Vença um título para guardar aqui as cartas dos titulares. O álbum vale para todas as carreiras.</p>`

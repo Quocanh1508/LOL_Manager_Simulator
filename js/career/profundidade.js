@@ -285,13 +285,13 @@ function dpEndPanel(n, M, out) {
 // --- Lưu ---
 if (typeof SV !== "undefined" && SV && typeof SV.register === "function")
   SV.register("profund", {
-    serializar: () => {
+    serialize: () => {
       if (!dpOn()) return { dp: null };
       dpPrune();
       const d = CAR.dp;
       return { dp: { f: Object.assign({}, d.f), t: Object.assign({}, d.t), s: Object.assign({}, d.s), to: d.to } };
     },
-    sanitizar: (s) => {
+    sanitize: (s) => {
       const d = s && typeof s === "object" && s.dp && typeof s.dp === "object" ? s.dp : null;
       if (!d) return { dp: null };
       const out = { f: {}, t: {}, s: {}, to: typeof d.to === "string" ? d.to.slice(0, 160) : "" },
@@ -307,8 +307,8 @@ if (typeof SV !== "undefined" && SV && typeof SV.register === "function")
       });
       return { dp: out };
     },
-    padrao: () => ({ dp: null }),
-    aplicar: (s, n) => {
+    defaults: () => ({ dp: null }),
+    prepare: (s, n) => {
       const had = hasOwn(CAR, "dp"),
         old = CAR.dp,
         m = (o) => Object.assign(Object.create(null), o),
