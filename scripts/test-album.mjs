@@ -21,9 +21,25 @@ const ctx = vm.createContext({
 });
 const run = (f) => vm.runInContext(fs.readFileSync(new URL("../" + f, import.meta.url), "utf8"), ctx);
 run("js/career/trofeus.js");
+run("js/career/conquistas.js");
 run("js/career/album.js");
 const C = vm.runInContext("CAR", ctx);
 const tier = (n) => vm.runInContext("cardTier", ctx)({ name: n });
+
+// Danh hiệu thật: giải học viện / hạng 2 (LCK AS, LCK CL, Proving Grounds) là Tier 2, không tính viền.
+const troKey = vm.runInContext("achTroKey", ctx);
+assert.deepEqual(
+  ["LCK AS 2023 July", "LCK CL Spring 2024", "LCS Proving Grounds Summer 2022", "LCK Spring 2024", "Worlds 2023", "MSI 2024", "LCP Split 1 2025"].map(troKey),
+  ["T2", "T2", "T2", "KR", "WORLDS", "MSI", "VN"]
+);
+ctx.HIST_JOG = { NAMGUNG: ["", "KeG Championship 2023 (2023 · Busan) | LCK AS 2023 July (2023 · Gen.G Scholars)"], FAKER: ["", "Worlds 2023 (2023 · T1)"] };
+C.hist = [];
+assert.deepEqual(["NAMGUNG", "FAKER"].map(tier), [0, 3]);
+
+// Cúp vẽ bằng CSS (ảnh cúp riêng từng giải không có trong repo).
+const cup = vm.runInContext("tfCup", ctx)({ k: "MSI", n: "MSI" }, "r-tri-t");
+assert.match(cup, /class="tf-cup r-tri-t tf-c-MSI"/);
+assert.doesNotMatch(fs.readFileSync(new URL("../js/career/trofeus.js", import.meta.url), "utf8"), /tfUrl/);
 
 // Khung thẻ: lấy danh hiệu cao nhất, Tier 2 không tính.
 C.hist = [
