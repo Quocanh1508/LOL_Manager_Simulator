@@ -37,5 +37,6 @@ I18N.add("vi",{
   "{0#}/{1#} jogadores": "{0}/{1} tuyển thủ",
   "{0#} / {1#} vagas": "{0} / {1} chỗ",
   "Valor: {0}": "Giá trị: {0}",
-  "Free agents — cheio": "Free agents — đã đầy"
+  "Free agents — cheio": "Free agents — đã đầy",
+  "{0#} anos": "{0} tuổi"
 });
