@@ -32,5 +32,10 @@ I18N.add("vi",{
   "Em breve": "Sắp ra mắt",
   "Próximo: {0} · faltam {1#} de ouro": "Tiếp theo: {0} · thiếu {1} vàng",
   "Próximo: {0} · pronto para comprar": "Tiếp theo: {0} · sẵn sàng mua",
-  "Iniciar construção": "Bắt đầu xây dựng"
+  "Iniciar construção": "Bắt đầu xây dựng",
+  "{0#} / {1#} jogadores": "{0} / {1} tuyển thủ",
+  "{0#}/{1#} jogadores": "{0}/{1} tuyển thủ",
+  "{0#} / {1#} vagas": "{0} / {1} chỗ",
+  "Valor: {0}": "Giá trị: {0}",
+  "Free agents — cheio": "Free agents — đã đầy"
 });
